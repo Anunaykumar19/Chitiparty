@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chiti Janta Party · Cheeni Sasta Karo</title>
+<meta name="description" content="Nalle Berozgaro Ki Party. Ek hi maang hai: Cheeni Sasta Karo. Padho ghoshna-patra, banao apna Chiti Card, aur jud jao andolan mein.">
+<meta name="theme-color" content="#0E4A4E">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chiti Janta Party · Cheeni Sasta Karo">
+<meta property="og:description" content="Koi maang nahi hai... ek hai. Cheeni Sasta Karo. Banao apna Chiti Card aur jud jao.">
+<meta property="og:image" content="/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9C%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Teko:wght@500;600;700&family=Hind:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+
+<style>
+/* ===== CHITI JANTA PARTY. Teal / cream / saffron / rust brand world. ===== */
+:root{
+  --ink:#17130F;
+  --ink-soft:#5A5043;
+  --paper:#FAE4C1;
+  --paper-2:#FFFDF6;
+  --teal:#0E4A4E;
+  --teal-deep:#093638;
+  --saffron:#E97C22;
+  --saffron-deep:#C85F0F;
+  --rust:#A8411F;
+  --sugar:#FFFFFF;
+  --line:#E0C89A;
+  --shadow:#17130F;
+  --maxw:1080px;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px;}
+body{margin:0;background:var(--teal);color:var(--ink);font-family:"Hind","Segoe UI",system-ui,sans-serif;font-size:clamp(16px,1.05rem + 0.2vw,18px);line-height:1.6;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.05;mix-blend-mode:multiply;}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,5vw,48px);}
+.display{font-family:"Anton","Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.01em;text-wrap:balance;}
+.eyebrow{font-family:"DM Mono",monospace;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rust);}
+
+/* ---------- SCROLL PROGRESS ---------- */
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--saffron);z-index:80;transition:width .08s linear;}
+
+/* ---------- STICKY NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:70;background:rgba(9,54,56,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink);transform:translateY(-102%);transition:transform .28s ease;}
+.nav.show{transform:translateY(0);}
+.nav__in{max-width:var(--maxw);margin-inline:auto;padding:10px clamp(14px,4vw,32px);display:flex;align-items:center;gap:14px;}
+.nav__brand{font-family:"Anton",sans-serif;text-transform:uppercase;color:var(--paper);font-size:1rem;letter-spacing:.02em;white-space:nowrap;}
+.nav__brand b{color:var(--saffron);font-weight:400;}
+.nav__links{margin-left:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.nav__links::-webkit-scrollbar{display:none;}
+.nav__links a{font-family:"DM Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,228,193,.8);text-decoration:none;padding:7px 11px;border-radius:100px;white-space:nowrap;transition:background .18s,color .18s;}
+.nav__links a:hover,.nav__links a.active{background:var(--saffron);color:var(--ink);}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--teal);color:var(--paper);min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:56px 20px 46px;position:relative;overflow:hidden;}
+.hero__glow{position:absolute;width:78vmax;height:78vmax;border-radius:50%;background:radial-gradient(circle,rgba(233,124,34,.20),rgba(233,124,34,0) 62%);pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1);}
+.logo-btn{background:none;border:0;padding:0;cursor:pointer;line-height:0;position:relative;z-index:2;}
+.logo{width:clamp(150px,24vw,220px);height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45));animation:bob 5s ease-in-out infinite;transition:transform .18s ease;}
+.logo-btn:hover .logo{transform:scale(1.05) rotate(-3deg);}
+.logo-btn:active .logo{transform:scale(.95);}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero > *:not(.hero__glow):not(.scrollcue){position:relative;z-index:2;}
+.idpill{font-family:"DM Mono",monospace;font-size:clamp(.62rem,2.2vw,.74rem);letter-spacing:.28em;text-transform:uppercase;color:var(--saffron);border:1px solid rgba(233,124,34,.5);border-radius:100px;padding:7px 16px;}
+.hero h1{font-size:clamp(3rem,13vw,7.2rem);color:var(--paper);margin:0;}
+.hero h1 .k{color:var(--saffron);}
+.deva{font-family:"Teko",sans-serif;font-weight:700;color:var(--sugar);font-size:clamp(1.7rem,7vw,2.9rem);letter-spacing:.02em;margin:-.42em 0 0;opacity:.95;}
+.sticker{display:inline-block;background:var(--saffron);color:var(--ink);font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,7vw,3.2rem);line-height:.9;padding:16px 26px;border:3px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-2deg);margin-top:10px;animation:wob 6s ease-in-out infinite;}
+@keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1.5deg)}}
+.tagline{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1rem,4vw,1.5rem);color:var(--sugar);margin:2px 0 0;min-height:1.2em;}
+.tagline em{color:var(--saffron);font-style:normal;}
+.meta{font-family:"DM Mono",monospace;font-size:clamp(.62rem,2.3vw,.74rem);letter-spacing:.05em;color:rgba(250,228,193,.66);margin-top:4px;}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px;}
+.scrollcue{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-family:"DM Mono",monospace;font-size:.68rem;letter-spacing:.2em;color:rgba(250,228,193,.6);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2;}
+.scrollcue span{animation:down 1.6s ease-in-out infinite;font-size:1rem;}
+@keyframes down{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(.95rem,3.4vw,1.15rem);letter-spacing:.02em;color:var(--ink);background:var(--sugar);border:3px solid var(--ink);border-radius:100px;padding:13px 26px;cursor:pointer;box-shadow:5px 5px 0 rgba(0,0,0,.35);transition:transform .12s ease,box-shadow .12s ease,background .2s;text-decoration:none;}
+.btn:hover{background:var(--saffron);transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(0,0,0,.35);}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.35);}
+.btn--ghost{background:transparent;color:var(--paper);border-color:var(--paper);box-shadow:none;}
+.btn--ghost:hover{background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 rgba(0,0,0,.35);}
+.btn--sm{font-size:.85rem;padding:10px 18px;border-width:2px;box-shadow:3px 3px 0 rgba(0,0,0,.3);}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--saffron);border-block:3px solid var(--ink);overflow:hidden;white-space:nowrap;padding:12px 0;}
+.marquee--alt{background:var(--rust);}
+.marquee--alt span{color:var(--paper);}
+.marquee--alt .star{color:var(--paper-2);}
+.marquee__track{display:inline-flex;gap:34px;animation:scroll 22s linear infinite;will-change:transform;}
+.marquee--alt .marquee__track{animation-direction:reverse;animation-duration:26s;}
+.marquee:hover .marquee__track{animation-play-state:paused;}
+.marquee span{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.1rem,3.6vw,1.7rem);color:var(--ink);letter-spacing:.02em;}
+.marquee .star{color:var(--teal);}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- MANIFESTO ---------- */
+.manifesto{background:var(--paper);color:var(--ink);padding-block:clamp(52px,8vw,92px);}
+.m-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:26px;}
+.m-title{font-size:clamp(2.6rem,10vw,5rem);color:var(--rust);margin:0;}
+.m-intro{max-width:60ch;font-weight:600;color:var(--ink);margin:0;}
+.m-intro b{color:var(--rust);}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:28px;}
+.tab{font-family:"DM Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;background:var(--paper-2);color:var(--ink);border:2px solid var(--ink);border-radius:100px;padding:9px 16px;cursor:pointer;transition:background .18s,color .18s,transform .12s;}
+.tab:hover{transform:translateY(-2px);}
+.tab.on{background:var(--teal);color:var(--paper);}
+.planks{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.plank{background:var(--paper-2);border:3px solid var(--ink);border-radius:10px;padding:24px;box-shadow:7px 7px 0 var(--shadow);position:relative;transition:transform .16s ease,box-shadow .16s ease,opacity .25s ease;display:flex;flex-direction:column;}
+.plank:nth-child(odd){transform:rotate(-.6deg);}
+.plank:nth-child(even){transform:rotate(.6deg);}
+.plank:hover{transform:rotate(0) translate(-2px,-4px);box-shadow:11px 12px 0 var(--shadow);}
+.plank.hide{display:none;}
+.plank .pn{font-family:"Anton",sans-serif;font-size:clamp(2.2rem,6vw,3rem);line-height:.8;color:var(--saffron);}
+.plank:nth-child(3n+2) .pn{color:var(--teal);}
+.plank:nth-child(3n) .pn{color:var(--rust);}
+.plank h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(1.1rem,3vw,1.4rem);line-height:1.02;letter-spacing:.01em;margin:.35em 0 .45em;color:var(--ink);text-wrap:balance;padding-right:88px;}
+.plank p{margin:0 0 16px;color:var(--ink-soft);}
+.plank .asli{position:absolute;top:14px;right:14px;font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);border:1.5px dashed var(--teal);border-radius:3px;padding:3px 7px;transform:rotate(3deg);background:var(--paper);}
+.agree{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:"DM Mono",monospace;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:100px;padding:8px 15px;cursor:pointer;transition:background .18s,transform .12s;}
+.agree:hover{transform:translateY(-2px);background:var(--line);}
+.agree.done{background:var(--teal);color:var(--paper);border-color:var(--teal);}
+.agree b{font-weight:500;font-variant-numeric:tabular-nums;}
+
+/* reveal */
+html.js .reveal{opacity:0;transform:translateY(22px);}
+html.js .reveal.in{opacity:1;transform:translateY(0);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1);}
+
+/* ---------- CHAI METER ---------- */
+.chai{background:var(--paper-2);color:var(--ink);padding-block:clamp(52px,8vw,88px);border-block:3px solid var(--ink);}
+.chai .m-head{margin-bottom:30px;}
+.chai .m-title{color:var(--teal);}
+.chai__grid{display:grid;grid-template-columns:220px 1fr;gap:clamp(24px,5vw,48px);align-items:center;}
+.cup{width:100%;max-width:220px;margin-inline:auto;}
+.cup__liquid{transition:fill .4s ease;}
+.chai__ctrl label{display:block;font-family:"DM Mono",monospace;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:12px;}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:14px;border-radius:100px;background:var(--line);border:2px solid var(--ink);outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:32px;border-radius:50%;background:var(--saffron);border:3px solid var(--ink);cursor:grab;box-shadow:2px 2px 0 rgba(0,0,0,.35);}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--saffron);border:3px solid var(--ink);cursor:grab;}
+.chai__read{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,5.5vw,2.4rem);line-height:1.05;color:var(--teal);margin:20px 0 6px;text-wrap:balance;}
+.chai__sub{margin:0;color:var(--ink-soft);}
+.chai__bill{margin-top:18px;display:inline-block;font-family:"DM Mono",monospace;font-size:.86rem;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;}
+.chai__bill b{color:var(--saffron);font-weight:500;font-variant-numeric:tabular-nums;}
+
+/* ---------- CHITI CARD ---------- */
+.card-sec{background:var(--teal);color:var(--paper);padding-block:clamp(52px,8vw,92px);}
+.card-sec .m-title{color:var(--saffron);}
+.card-sec .eyebrow{color:rgba(250,228,193,.75);}
+.card-sec .m-intro{color:rgba(250,228,193,.9);font-weight:500;}
+.form{display:grid;gap:20px;max-width:560px;margin:0 auto;}
+.field label{display:block;font-family:"DM Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);margin-bottom:9px;}
+.field input[type=text]{width:100%;font-family:"Hind",sans-serif;font-size:1.05rem;color:var(--ink);background:var(--paper-2);border:3px solid var(--ink);border-radius:8px;padding:13px 16px;}
+.opts{display:flex;flex-wrap:wrap;gap:8px;}
+.opt{font-family:"Hind",sans-serif;font-size:.9rem;background:transparent;color:var(--paper);border:2px solid rgba(250,228,193,.45);border-radius:100px;padding:9px 16px;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .12s;}
+.opt:hover{transform:translateY(-2px);border-color:var(--saffron);}
+.opt.on{background:var(--saffron);color:var(--ink);border-color:var(--ink);font-weight:600;}
+.card-out{margin-top:34px;display:none;flex-direction:column;align-items:center;gap:18px;}
+.card-out.show{display:flex;}
+.card-canvas{width:min(340px,86vw);height:auto;border:3px solid var(--ink);border-radius:12px;box-shadow:10px 10px 0 rgba(0,0,0,.35);background:var(--teal-deep);}
+.card-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+
+/* ---------- CTA / OATH ---------- */
+.cta{background:var(--teal-deep);color:var(--sugar);text-align:center;padding-block:clamp(52px,8vw,96px);}
+.oath{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.6rem,6vw,3.2rem);line-height:1.04;margin:0 auto;max-width:18ch;text-wrap:balance;}
+.oath .p{color:var(--saffron);}
+.cta .sticker{margin:26px 0 0;}
+.chips{display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:center;margin-top:26px;}
+.chips button{font-family:"DM Mono",monospace;font-size:clamp(.76rem,2.6vw,.96rem);background:var(--ink);color:var(--sugar);padding:9px 14px;border-radius:100px;border:0;cursor:pointer;transition:background .18s,transform .12s;}
+.chips button:hover{background:var(--saffron);color:var(--ink);transform:translateY(-2px);}
+.chips button b{color:var(--saffron);font-weight:500;}
+.chips button:hover b{color:var(--ink);}
+.join{margin-top:32px;font-size:clamp(1.1rem,4vw,1.6rem);padding:15px 32px;}
+.counter{margin-top:16px;font-family:"DM Mono",monospace;font-size:.92rem;color:rgba(255,255,255,.85);min-height:1.2em;}
+.counter b{color:var(--saffron);font-weight:500;font-variant-numeric:tabular-nums;}
+.share{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+
+/* falling ants */
+.antdrop{position:fixed;top:-40px;z-index:55;pointer-events:none;font-size:1.5rem;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg);opacity:.2;}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);background:var(--ink);color:var(--paper);font-family:"DM Mono",monospace;font-size:.84rem;padding:12px 20px;border-radius:100px;z-index:90;transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.toast.show{transform:translate(-50%,0);}
+
+/* to top */
+.totop{position:fixed;right:18px;bottom:18px;z-index:65;width:48px;height:48px;border-radius:50%;background:var(--saffron);color:var(--ink);border:3px solid var(--ink);font-size:1.2rem;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .15s;box-shadow:4px 4px 0 rgba(0,0,0,.35);}
+.totop.show{opacity:1;pointer-events:auto;}
+.totop:hover{transform:translateY(-3px);}
+
+/* ---------- FOOTER ---------- */
+.foot{background:var(--ink);color:rgba(250,228,193,.72);padding-block:34px;}
+.foot .wrap{display:flex;flex-direction:column;gap:12px;}
+.foot .handle{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:1.25rem;color:var(--paper);text-decoration:none;}
+.foot .handle:hover{color:var(--saffron);}
+.foot .disc{font-family:"DM Mono",monospace;font-size:.74rem;line-height:1.7;max-width:74ch;margin:0;}
+.foot .disc b{color:var(--saffron);font-weight:500;}
+
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;}
+
+@media (max-width:760px){
+  .planks{grid-template-columns:1fr;}
+  .plank:nth-child(odd),.plank:nth-child(even){transform:rotate(0);}
+  .chai__grid{grid-template-columns:1fr;}
+  .nav__brand{display:none;}
+  .nav__links{margin-left:0;width:100%;}
+}
+@media (prefers-reduced-motion:reduce){
+  .logo,.sticker,.scrollcue span,.marquee__track{animation:none;}
+  html.js .reveal{opacity:1;transform:none;}
+  .plank:nth-child(odd),.plank:nth-child(even){transform:rotate(0);}
+  .antdrop{display:none;}
+  html{scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav" aria-label="Mukhya menu">
+  <div class="nav__in">
+    <div class="nav__brand">Chiti <b>Janta</b> Party</div>
+    <div class="nav__links">
+      <a href="#ghoshna">Ghoshna-Patra</a>
+      <a href="#chai">Chai Meter</a>
+      <a href="#card">Chiti Card</a>
+      <a href="#shapath">Shapath</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero__glow" id="glow"></div>
+  <button class="logo-btn" id="logoBtn" type="button" aria-label="Chiti chhodo">
+    <img class="logo" src="logo.png" alt="Chiti Janta Party ka chinh" width="448" height="448">
+  </button>
+  <div class="idpill">Nalle Berozgaro Ki Party &nbsp;·&nbsp; Est. 2026</div>
+  <h1 class="display">Chiti <span class="k">Janta</span> Party</h1>
+  <div class="deva">चींटी जनता पार्टी</div>
+  <div class="sticker">Cheeni Sasta Karo</div>
+  <p class="tagline" id="tagline">Cheeni Gayi, <em>Chiti Aayi.</em></p>
+  <div class="meta">Sthaapit 2026 &nbsp;·&nbsp; Andolan No. 001 &nbsp;·&nbsp; Kul Maang: 01</div>
+  <div class="hero__cta">
+    <a class="btn" href="#ghoshna">Ghoshna-Patra Padho</a>
+    <a class="btn btn--ghost" href="#card">Chiti Card Banao 🐜</a>
+  </div>
+  <div class="scrollcue" aria-hidden="true">Scroll<span>↓</span></div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Cheeni Sasta Karo <span class="star">★</span> Main Bhi Chiti <span class="star">★</span> Koi Maang Nahi Hai... Ek Hai <span class="star">★</span> Nalle Berozgaro Ki Party <span class="star">★</span>&nbsp;</span>
+    <span>Cheeni Sasta Karo <span class="star">★</span> Main Bhi Chiti <span class="star">★</span> Koi Maang Nahi Hai... Ek Hai <span class="star">★</span> Nalle Berozgaro Ki Party <span class="star">★</span>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" id="ghoshna">
+  <div class="wrap">
+    <div class="m-head">
+      <span class="eyebrow">Chiti Sankalp &nbsp;·&nbsp; The Ant-ifesto</span>
+      <h2 class="display m-title">Hamara Ghoshna-Patra</h2>
+      <p class="m-intro">Humne kaha tha <b>koi maang nahi hai.</b> Par aap maan hi nahi rahe. Toh theek hai, berozgaar hain, time hai, ek chhoti si list bana di. (Chaar toh sach mein zaroori hain, baaki dil se hain.)</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Ghoshna-patra filter">
+      <button class="tab on" data-filter="all" role="tab" aria-selected="true">Poori List (10)</button>
+      <button class="tab" data-filter="asli" role="tab" aria-selected="false">★ Asli Mudde (4)</button>
+      <button class="tab" data-filter="dil" role="tab" aria-selected="false">Dil Se (6)</button>
+    </div>
+
+    <div class="planks" id="planks">
+      <article class="plank reveal" data-type="asli" data-id="1">
+        <div class="pn">01</div><span class="asli">★ Asli Mudda</span>
+        <h3>Cheeni Par Pardarshita</h3>
+        <p>Mill se plate tak har daam ka hisaab public ho. Har kirana par "aaj ki cheeni" ka rate. RTI ka jawab 30 din mein. Warna colony godam tak march karegi.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+      <article class="plank reveal" data-type="asli" data-id="2">
+        <div class="pn">02</div><span class="asli">★ Asli Mudda</span>
+        <h3>Zakheerebaazi Par Vaar</h3>
+        <p>Jo godam mein cheeni chupa ke daam badhaata hai, uska naam "Colony Most-Wanted" list mein. Stock limit kaagaz par nahi, zameen par.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+      <article class="plank reveal" data-type="dil" data-id="3">
+        <div class="pn">03</div>
+        <h3>Har Ghar, Ek Cheeni Haq</h3>
+        <p>Har parivaar ke liye thodi cheeni pahunch mein rahe, taaki chai insaan jaisi lage, cough syrup jaisi nahi.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+      <article class="plank reveal" data-type="asli" data-id="4">
+        <div class="pn">04</div><span class="asli">★ Asli Mudda</span>
+        <h3>Ganna Kisaan Ko Pehle Paisa</h3>
+        <p>Jo ganna ugaata hai, wahi sabse late payment paata hai. Yeh ulta system aaj hi seedha karo.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+      <article class="plank reveal" data-type="dil" data-id="5">
+        <div class="pn">05</div>
+        <h3>"Ethanol Banaam Cheeni" Ki Saafai</h3>
+        <p>Agar meri cheeni gaadi ke tank mein ja rahi hai, toh kam se kam mujhe ek lift toh do.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+      <article class="plank reveal" data-type="dil" data-id="6">
+        <div class="pn">06</div>
+        <h3>Festival "Surge Pricing" Band</h3>
+        <p>Ganesh Chaturthi se Diwali tak cheeni ke daam par mausmi loot band. Hum tyohaar mana rahe hain, cab book nahi kar rahe.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+      <article class="plank reveal" data-type="dil" data-id="7">
+        <div class="pn">07</div>
+        <h3>Chai = Rashtriya Bhaavna</h3>
+        <p>Chai ko national emotion ghoshit kiya jaye. Pheeki chai ko aadhikarik roop se "emotional damage" maana jaye.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+      <article class="plank reveal" data-type="dil" data-id="8">
+        <div class="pn">08</div>
+        <h3>Mithai Par Izzat</h3>
+        <p>250 gram bhi poore samman ke saath mile. "Sirf 1 kilo se milega" waala pressure khatam.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+      <article class="plank reveal" data-type="dil" data-id="9">
+        <div class="pn">09</div>
+        <h3>Har Neta, Saal Mein Ek Pheeki Chai</h3>
+        <p>Har janpratinidhi ko saal mein ek din bina cheeni ki chai, taaki yaad rahe aam chiti kaise jeeti hai.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+      <article class="plank reveal" data-type="asli" data-id="10">
+        <div class="pn">10</div><span class="asli">★ Asli Mudda</span>
+        <h3>Har Saal "Achanak" Kyun?</h3>
+        <p>Red Rot aur Top Borer har saal fasal kha jaate hain, phir bhi sankat har baar "achanak" aata hai. Utpaadan 343 se 306 lakh tonne kaise gira? Jawab do.</p>
+        <button class="agree" type="button">Sehmat <b>0</b></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE 2 ============ -->
+<div class="marquee marquee--alt" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Pheeki Chai = Emotional Damage <span class="star">★</span> Kisaan Ko Pehle Paisa <span class="star">★</span> Zakheerebaazi Band <span class="star">★</span> Chai Zindabad <span class="star">★</span>&nbsp;</span>
+    <span>Pheeki Chai = Emotional Damage <span class="star">★</span> Kisaan Ko Pehle Paisa <span class="star">★</span> Zakheerebaazi Band <span class="star">★</span> Chai Zindabad <span class="star">★</span>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ CHAI METER ============ -->
+<section class="chai" id="chai">
+  <div class="wrap">
+    <div class="m-head">
+      <span class="eyebrow">Chiti Yantra &nbsp;·&nbsp; Live Test</span>
+      <h2 class="display m-title">Chai Meter</h2>
+      <p class="m-intro">Slider ghumao. Batao aapki chai mein kitni cheeni jaati hai. Hum bata denge aap kitne bade sufferer ho.</p>
+    </div>
+    <div class="chai__grid">
+      <div class="cup">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Chai ka cup">
+          <ellipse cx="100" cy="176" rx="62" ry="9" fill="rgba(23,19,15,.14)"/>
+          <path d="M150 96c18-8 34 2 34 18s-18 26-36 22" fill="none" stroke="#17130F" stroke-width="7" stroke-linecap="round"/>
+          <path d="M44 84h112v42c0 30-25 48-56 48s-56-18-56-48z" fill="#FFFDF6" stroke="#17130F" stroke-width="7" stroke-linejoin="round"/>
+          <path class="cup__liquid" id="liquid" d="M54 94h92v30c0 24-20 38-46 38s-46-14-46-38z" fill="#C98A4B"/>
+          <rect x="34" y="72" width="132" height="18" rx="9" fill="#FAE4C1" stroke="#17130F" stroke-width="7"/>
+          <path id="steam" d="M84 56c0-10 10-12 10-22s-8-12-8-12M116 56c0-10 10-12 10-22s-8-12-8-12" fill="none" stroke="rgba(23,19,15,.35)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="chai__ctrl">
+        <label for="spoons">Kitne chammach cheeni?</label>
+        <input type="range" id="spoons" min="0" max="6" step="1" value="2" aria-describedby="chaiRead">
+        <h3 class="chai__read" id="chaiRead">Do Chammach. Sanskari Chiti.</h3>
+        <p class="chai__sub" id="chaiSub">Standard Indian setting. Na kam, na zyada, bas theek.</p>
+        <div class="chai__bill">Mahine ka cheeni kharcha: <b id="chaiBill">₹0</b> &nbsp;·&nbsp; Saal mein <b id="chaiKg">0 kg</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHITI CARD ============ -->
+<section class="card-sec" id="card">
+  <div class="wrap">
+    <div class="m-head">
+      <span class="eyebrow">Sadasyata &nbsp;·&nbsp; Membership</span>
+      <h2 class="display m-title">Apna Chiti Card Banao</h2>
+      <p class="m-intro">Teen sawaal. Ek naam. Aur aapka official Chiti Card taiyaar. Download karo, story par lagao, colony badhao.</p>
+    </div>
+
+    <div class="form">
+      <div class="field">
+        <label for="cname">Aapka naam</label>
+        <input type="text" id="cname" maxlength="22" placeholder="Jaise: Rinku" autocomplete="name">
+      </div>
+      <div class="field" data-q="q1">
+        <label>Roz kitni chai?</label>
+        <div class="opts">
+          <button class="opt on" type="button" data-v="1">1 se 2</button>
+          <button class="opt" type="button" data-v="2">3 se 4</button>
+          <button class="opt" type="button" data-v="3">5+ (chai hi khana hai)</button>
+        </div>
+      </div>
+      <div class="field" data-q="q2">
+        <label>Cheeni ka aaj ka daam sunke?</label>
+        <div class="opts">
+          <button class="opt on" type="button" data-v="1">Chalta hai</button>
+          <button class="opt" type="button" data-v="2">Thoda zyada hai</button>
+          <button class="opt" type="button" data-v="3">Yeh toh loot hai</button>
+        </div>
+      </div>
+      <div class="field" data-q="q3">
+        <label>Andolan mein aapka role?</label>
+        <div class="opts">
+          <button class="opt on" type="button" data-v="1">Chai peeta rahunga</button>
+          <button class="opt" type="button" data-v="2">Story par post karunga</button>
+          <button class="opt" type="button" data-v="3">Sadak par milte hain</button>
+        </div>
+      </div>
+      <button class="btn" id="makeCard" type="button" style="justify-self:center">Card Banao 🐜</button>
+    </div>
+
+    <div class="card-out" id="cardOut">
+      <canvas class="card-canvas" id="cardCanvas" width="1080" height="1350" aria-label="Aapka Chiti Card"></canvas>
+      <div class="card-actions">
+        <button class="btn btn--sm" id="dlCard" type="button">Download</button>
+        <a class="btn btn--sm" id="waCard" href="#" target="_blank" rel="noopener">WhatsApp par bhejo</a>
+        <button class="btn btn--sm" id="againCard" type="button">Dobara banao</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / OATH ============ -->
+<section class="cta" id="shapath">
+  <div class="wrap">
+    <span class="eyebrow" style="color:rgba(255,255,255,.7)">Chiti Shapath</span>
+    <p class="oath">Main chota hoon, <span class="p">par hum bahut hain.</span> Jab tak har chai meethi nahi, <span class="p">main rukunga nahi.</span></p>
+    <div class="sticker">Cheeni Sasta Karo</div>
+    <div class="chips">
+      <button type="button" data-tag="CheeniSastaKaro"><b>#</b>CheeniSastaKaro</button>
+      <button type="button" data-tag="MainBhiChiti"><b>#</b>MainBhiChiti</button>
+      <button type="button" data-tag="NalleBerozgaar"><b>#</b>NalleBerozgaar</button>
+      <button type="button" data-tag="ChitiArmy"><b>#</b>ChitiArmy</button>
+    </div>
+    <button class="btn join" id="joinBtn" type="button">Main Bhi Chiti <span aria-hidden="true">🐜</span></button>
+    <div class="counter" id="counter" aria-live="polite"></div>
+    <div class="share">
+      <a class="btn btn--sm" id="shareWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn--sm" id="shareX" href="#" target="_blank" rel="noopener">X par</a>
+      <button class="btn btn--sm" id="copyLink" type="button">Link copy karo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <a class="handle" href="https://instagram.com/chitijantaparty_india" target="_blank" rel="noopener">@chitijantaparty_india</a>
+    <p class="disc"><b>Disclaimer:</b> Yeh ek vyangya aur parody hai. Kisi asli rajnaitik party, neta ya company se koi sambandh nahi. Sirf mehngi cheeni aur pheeki chai ke khilaaf ek meethi, shaantipurna kranti. Chiti bano, bewakoof nahi. 🐜</p>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Upar jao">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- storage helper (safe in private mode) ---------- */
+  function get(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
+  function set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+  /* ---------- toast ---------- */
+  var toastEl = $('#toast'), toastT;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- scroll progress, nav, to-top ---------- */
+  var progress = $('#progress'), nav = $('#nav'), toTop = $('#toTop');
+  var navLinks = $$('.nav__links a');
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    nav.classList.toggle('show', y > window.innerHeight * 0.75);
+    toTop.classList.toggle('show', y > window.innerHeight * 1.2);
+    var active = -1;
+    for (var i = 0; i < sections.length; i++){
+      if (sections[i] && sections[i].getBoundingClientRect().top <= 120) active = i;
+    }
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === active); });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
+
+  /* ---------- hero: glow follows pointer ---------- */
+  var glow = $('#glow');
+  if (glow && !reduce && window.matchMedia('(pointer:fine)').matches){
+    $('#top').addEventListener('pointermove', function(e){
+      var r = this.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width/2) * 0.06;
+      var y = (e.clientY - r.top - r.height/2) * 0.06;
+      glow.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    });
+  }
+
+  /* ---------- rotating tagline ---------- */
+  var lines = [
+    'Cheeni Gayi, <em>Chiti Aayi.</em>',
+    'Koi Maang Nahi Hai... <em>Ek Hai.</em>',
+    'Chote Hain, <em>Par Bahut Hain.</em>',
+    'Pheeki Chai <em>Manzoor Nahi.</em>'
+  ];
+  var tagline = $('#tagline'), li = 0;
+  if (!reduce){
+    setInterval(function(){
+      li = (li + 1) % lines.length;
+      tagline.style.opacity = '0';
+      tagline.style.transition = 'opacity .25s ease';
+      setTimeout(function(){ tagline.innerHTML = lines[li]; tagline.style.opacity = '1'; }, 260);
+    }, 3400);
+  }
+
+  /* ---------- falling ants ---------- */
+  function dropAnt(){
+    if (reduce) return;
+    var a = document.createElement('div');
+    a.className = 'antdrop';
+    a.textContent = '🐜';
+    a.style.left = Math.random() * 100 + 'vw';
+    a.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+    var dur = 2.4 + Math.random() * 1.8;
+    a.style.animationDuration = dur + 's';
+    document.body.appendChild(a);
+    setTimeout(function(){ a.remove(); }, dur * 1000 + 200);
+  }
+  function antBurst(n){ for (var i = 0; i < n; i++){ setTimeout(dropAnt, i * 60); } }
+
+  /* ---------- logo easter egg ---------- */
+  var taps = 0;
+  $('#logoBtn').addEventListener('click', function(){
+    taps++;
+    antBurst(4);
+    if (taps === 5){ antBurst(40); toast('Poori colony bahar aa gayi 🐜'); taps = 0; }
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var items = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- manifesto filter ---------- */
+  var planks = $$('.plank');
+  $$('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var f = tab.dataset.filter;
+      $$('.tab').forEach(function(t){ t.classList.toggle('on', t === tab); t.setAttribute('aria-selected', t === tab); });
+      planks.forEach(function(p){
+        p.classList.toggle('hide', f !== 'all' && p.dataset.type !== f);
+        p.classList.add('in');
+      });
+    });
+  });
+
+  /* ---------- sehmat counts ---------- */
+  var baseVotes = [4821, 3907, 5210, 6644, 2988, 3350, 7102, 2431, 5877, 4409];
+  planks.forEach(function(p, i){
+    var btn = p.querySelector('.agree');
+    var num = btn.querySelector('b');
+    var key = 'cjp_vote_' + p.dataset.id;
+    var mine = get(key, '') === '1';
+    function paint(){
+      num.textContent = (baseVotes[i] + (mine ? 1 : 0)).toLocaleString('en-IN');
+      btn.classList.toggle('done', mine);
+      btn.firstChild.nodeValue = mine ? 'Sehmat ✓ ' : 'Sehmat ';
+    }
+    paint();
+    btn.addEventListener('click', function(){
+      mine = !mine;
+      set(key, mine ? '1' : '0');
+      paint();
+      if (mine) dropAnt();
+    });
+  });
+
+  /* ---------- chai meter ---------- */
+  var spoons = $('#spoons'), liquid = $('#liquid'), steam = $('#steam');
+  var chaiRead = $('#chaiRead'), chaiSub = $('#chaiSub'), chaiBill = $('#chaiBill'), chaiKg = $('#chaiKg');
+  var chaiStates = [
+    ['Zero Chammach. Sant Chiti.', 'Yeh chai nahi, garam paani ka dhoka hai. Aapko andolan se pehle counselling chahiye.', '#B9A184'],
+    ['Ek Chammach. Sharif Chiti.', 'Control mein ho. Doctor khush, dil thoda udaas.', '#C08C55'],
+    ['Do Chammach. Sanskari Chiti.', 'Standard Indian setting. Na kam, na zyada, bas theek.', '#C98A4B'],
+    ['Teen Chammach. Asli Chiti.', 'Yahi wo point hai jahan cheeni ka daam personally chubhta hai.', '#B9773A'],
+    ['Chaar Chammach. Senior Chiti.', 'Aapke liye chai ek beverage nahi, ek emotion hai.', '#A9642C'],
+    ['Paanch Chammach. Chiti Sardar.', 'Chai chammach ke saath khadi ho jaati hai. Respect.', '#96521F'],
+    ['Chheh Chammach. Cheeni Ka Bhagwan.', 'Aap chai nahi, sharbat pee rahe ho. Aur hum judge nahi karte.', '#7F4316']
+  ];
+  function updateChai(){
+    var v = parseInt(spoons.value, 10);
+    var s = chaiStates[v];
+    chaiRead.textContent = s[0];
+    chaiSub.textContent = s[1];
+    liquid.setAttribute('fill', s[2]);
+    if (steam) steam.style.opacity = v === 0 ? '.2' : '1';
+    // 4 cups a day assumption, 5 g per spoon, 45 rupees a kg
+    var gramsYear = v * 5 * 4 * 365;
+    var kg = gramsYear / 1000;
+    chaiKg.textContent = kg.toFixed(1) + ' kg';
+    chaiBill.textContent = '₹' + Math.round(kg * 45 / 12).toLocaleString('en-IN');
+  }
+  spoons.addEventListener('input', updateChai);
+  updateChai();
+
+  /* ---------- chiti card ---------- */
+  var picks = {q1:1, q2:1, q3:1};
+  $$('.field[data-q]').forEach(function(field){
+    field.addEventListener('click', function(e){
+      var b = e.target.closest('.opt');
+      if (!b) return;
+      field.querySelectorAll('.opt').forEach(function(o){ o.classList.toggle('on', o === b); });
+      picks[field.dataset.q] = parseInt(b.dataset.v, 10);
+    });
+  });
+
+  var RANKS = [
+    {min:3, max:4, title:'Naya Chiti',      line:'Abhi line mein lage ho. Chai peete raho.'},
+    {min:5, max:6, title:'Karyakarta Chiti', line:'Colony ko aap par bharosa hai.'},
+    {min:7, max:8, title:'Senior Chiti',    line:'Aapki chai, aapka ghoshna-patra.'},
+    {min:9, max:9, title:'Chiti Sardar',    line:'Aap hi wo hain jiska colony intezaar kar rahi thi.'}
+  ];
+  function rankFor(score){
+    for (var i = 0; i < RANKS.length; i++){ if (score >= RANKS[i].min && score <= RANKS[i].max) return RANKS[i]; }
+    return RANKS[0];
+  }
+  function memberId(name, score){
+    var h = 0;
+    var s = name.toLowerCase() + '|' + score;
+    for (var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) >>> 0; }
+    return 'CJP-' + (2026) + '-' + String(h % 900000 + 100000);
+  }
+
+  var canvas = $('#cardCanvas'), cardOut = $('#cardOut');
+  var lastName = '', lastRank = null, lastId = '';
+
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawCard(name, rank, id){
+    var c = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+
+    c.fillStyle = '#0E4A4E'; c.fillRect(0, 0, W, H);
+
+    // corner glow
+    var g = c.createRadialGradient(W * 0.5, H * 0.34, 40, W * 0.5, H * 0.34, W * 0.72);
+    g.addColorStop(0, 'rgba(233,124,34,.30)');
+    g.addColorStop(1, 'rgba(233,124,34,0)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+    // border
+    c.strokeStyle = '#FAE4C1'; c.lineWidth = 10;
+    roundRect(c, 40, 40, W - 80, H - 80, 34); c.stroke();
+
+    c.textAlign = 'center';
+
+    // header
+    c.fillStyle = '#E97C22';
+    c.font = '500 30px "DM Mono", monospace';
+    c.fillText('CHITI JANTA PARTY  ·  SADASYATA CARD', W / 2, 150);
+
+    // ant
+    c.font = '210px system-ui, "Apple Color Emoji", sans-serif';
+    c.fillText('🐜', W / 2, 400);
+
+    // rank
+    c.fillStyle = '#FAE4C1';
+    c.font = '104px Anton, "Arial Narrow", sans-serif';
+    c.fillText(rank.title.toUpperCase(), W / 2, 560);
+
+    // name plate
+    c.fillStyle = 'rgba(250,228,193,.10)';
+    roundRect(c, 110, 620, W - 220, 190, 22); c.fill();
+    c.strokeStyle = 'rgba(250,228,193,.35)'; c.lineWidth = 3;
+    roundRect(c, 110, 620, W - 220, 190, 22); c.stroke();
+
+    c.fillStyle = 'rgba(250,228,193,.7)';
+    c.font = '500 26px "DM Mono", monospace';
+    c.fillText('NAAM', W / 2, 678);
+    c.fillStyle = '#FFFFFF';
+    var nameSize = name.length > 14 ? 76 : 96;
+    c.font = nameSize + 'px Anton, "Arial Narrow", sans-serif';
+    c.fillText(name.toUpperCase(), W / 2, 772);
+
+    // line
+    c.fillStyle = 'rgba(250,228,193,.85)';
+    c.font = '34px Hind, system-ui, sans-serif';
+    c.fillText(rank.line, W / 2, 878);
+
+    // sticker
+    c.save();
+    c.translate(W / 2, 1030);
+    c.rotate(-0.035);
+    c.fillStyle = '#17130F';
+    roundRect(c, -352, -66, 704, 132, 12); c.fill();
+    c.fillStyle = '#E97C22';
+    roundRect(c, -360, -74, 704, 132, 12); c.fill();
+    c.fillStyle = '#17130F';
+    c.font = '84px Anton, "Arial Narrow", sans-serif';
+    c.fillText('CHEENI SASTA KARO', -8, 22);
+    c.restore();
+
+    // id + handle
+    c.fillStyle = 'rgba(250,228,193,.62)';
+    c.font = '500 30px "DM Mono", monospace';
+    c.fillText(id, W / 2, 1180);
+    c.fillStyle = 'rgba(250,228,193,.9)';
+    c.font = '38px Anton, "Arial Narrow", sans-serif';
+    c.fillText('@CHITIJANTAPARTY_INDIA', W / 2, 1250);
+  }
+
+  function buildCard(){
+    var name = ($('#cname').value || '').trim() || 'Aam Chiti';
+    var score = picks.q1 + picks.q2 + picks.q3;
+    var rank = rankFor(score);
+    var id = memberId(name, score);
+    lastName = name; lastRank = rank; lastId = id;
+
+    var go = function(){ drawCard(name, rank, id); };
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); } else { go(); }
+
+    cardOut.classList.add('show');
+    var msg = 'Main ' + name + ', official ' + rank.title + ' of Chiti Janta Party. Ek hi maang hai: Cheeni Sasta Karo 🐜 ' + location.href;
+    $('#waCard').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    antBurst(8);
+    setTimeout(function(){ cardOut.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'}); }, 80);
+  }
+
+  $('#makeCard').addEventListener('click', buildCard);
+  $('#cname').addEventListener('keydown', function(e){ if (e.key === 'Enter') buildCard(); });
+  $('#againCard').addEventListener('click', function(){
+    cardOut.classList.remove('show');
+    $('#cname').focus();
+    window.scrollTo({top: document.getElementById('card').offsetTop - 60, behavior: reduce ? 'auto' : 'smooth'});
+  });
+  $('#dlCard').addEventListener('click', function(){
+    try {
+      var a = document.createElement('a');
+      a.download = 'chiti-card-' + (lastName || 'member').toLowerCase().replace(/\s+/g, '-') + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      toast('Card download ho gaya 🐜');
+    } catch(e){
+      toast('Download nahi hua. Screenshot le lo.');
+    }
+  });
+
+  /* ---------- join counter ---------- */
+  var base = 40000000;
+  var joined = parseInt(get('cjp_joined', '0'), 10) || 0;
+  var counter = $('#counter');
+  function paintCounter(){
+    counter.innerHTML = 'Ab tak <b>' + (base + joined).toLocaleString('en-IN') + '</b> chitiyan is manifesto se sehmat hain.';
+  }
+  if (joined > 0) paintCounter();
+  $('#joinBtn').addEventListener('click', function(){
+    joined++;
+    set('cjp_joined', String(joined));
+    paintCounter();
+    antBurst(7);
+  });
+
+  /* ---------- hashtag copy ---------- */
+  $$('.chips button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var tag = '#' + b.dataset.tag;
+      if (navigator.clipboard){
+        navigator.clipboard.writeText(tag).then(function(){ toast(tag + ' copy ho gaya'); });
+      } else {
+        toast(tag);
+      }
+    });
+  });
+
+  /* ---------- share ---------- */
+  var shareText = 'Koi maang nahi hai... ek hai. Cheeni Sasta Karo 🐜 Chiti Janta Party';
+  $('#shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + location.href);
+  $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(location.href);
+  $('#copyLink').addEventListener('click', function(){
+    if (navigator.share){
+      navigator.share({title:'Chiti Janta Party', text: shareText, url: location.href}).catch(function(){});
+      return;
+    }
+    if (navigator.clipboard){
+      navigator.clipboard.writeText(location.href).then(function(){ toast('Link copy ho gaya'); });
+    } else {
+      toast(location.href);
+    }
+  });
+})();
+</script>
+</body>
+</html>
